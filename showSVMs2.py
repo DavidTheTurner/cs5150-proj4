@@ -10,9 +10,9 @@ def showSVMs2(w, b, eta, ll, mm, nw):
     and q red points v_1, ..., v_q in v
     """
 
-    l = makeline(w, b, ll, mm, nw);        # makes separating line
-    lm1 = makeline(w, b+eta, ll, mm, nw);  # makes blue margin line
-    lm2 = makeline(w, b-eta, ll, mm, nw);  # makes red margin line
+    l = makeline(w, b, ll, mm, nw)        # makes separating line
+    lm1 = makeline(w, b+eta, ll, mm, nw)  # makes blue margin line
+    lm2 = makeline(w, b-eta, ll, mm, nw)  # makes red margin line
 
     plt.plot(l[0, :], l[1, :], '-m', linewidth=1.2)
     plt.plot(lm1[0, :], lm1[1, :], '-b', linewidth=1.2)
