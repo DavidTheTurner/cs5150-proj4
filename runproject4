@@ -1,0 +1,5 @@
+#!/bin/bash
+
+python3 -m get_output_4.py
+
+zip -r output output --exclude **/__MACOSX
