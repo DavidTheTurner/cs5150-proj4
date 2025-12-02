@@ -2,7 +2,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 from SVMhard2 import SVMhard2
-from typing import Iterable
 
 # Project 4
 # Python rewrite (SRM) - note: much slower than matlab version due to slow numpy matrix inversion

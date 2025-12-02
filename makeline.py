@@ -29,8 +29,8 @@ def makeline(ww: np.ndarray, bb: float, ll: np.ndarray, mm: np.ndarray, nw: floa
         p1 = np.array([ll[0], b/w[1]])
         p2 = np.array([mm[0], b/w[1]])
     else:
-        xll2 = (b - w[1]*ll[1])/w[0]
-        ymm1 = (b - w[0]*mm[0])/w[1]
+        xll2 = (b - w[1] * ll[1]) / w[0]
+        ymm1 = (b - w[0] * mm[0]) / w[1]
 
         xmm2 = (b - w[1]*mm[1])/w[0]
         yll1 = (b - w[0]*ll[0])/w[1]

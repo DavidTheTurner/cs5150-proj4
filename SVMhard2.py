@@ -6,6 +6,13 @@ from showdata import showdata
 from showSVMs2 import showSVMs2
 
 
+def first_true(arr) -> int:
+    for i, val in enumerate(arr):
+        if val is True:
+            return i
+    return -1
+
+
 def SVMhard2(rho: float, u: np.ndarray, v: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
     Runs hard margin SVM version 2
@@ -33,7 +40,7 @@ def SVMhard2(rho: float, u: np.ndarray, v: np.ndarray) -> tuple[np.ndarray, np.n
     lamb = lam[:p]
     mu = lam[p:p+q]
 
-    w = np.zeros(0)
+    w: np.ndarray = np.zeros(0)
     b = np.zeros(0)
 
     numsvl1 = 0
@@ -43,6 +50,15 @@ def SVMhard2(rho: float, u: np.ndarray, v: np.ndarray) -> tuple[np.ndarray, np.n
     #  numsvl1 is the count for nonzero lambda and numsvm1 is the number of nonzero mu
     #####
     # raise Exception("Implement me")
+    w = np.matmul((-1 * X), lam)
+
+    lambda_over_0 = lamb > tolr
+    numsvl1 = lambda_over_0.sum()
+
+    mu_over_0 = mu > tolr
+    numsvm1 = mu_over_0.sum()
+
+    b = np.matmul(w, (u[:, lambda_over_0].sum(axis=1) / numsvl1 + v[:, mu_over_0].sum(axis=1) / numsvm1) / 2)
 
     # Some additional error checking
     nw = math.sqrt(w.T @ w)  # norm of w
